@@ -1,0 +1,37 @@
+{
+  "gateway": "https://tsapi-ruiying.tsqqai.com",
+  "mchKey": "130",
+  "product": "P0000",
+  "amountFen": 100,
+  "startedAt": "2026-09-28 11:29:56",
+  "account": {
+    "http_status": 200,
+    "code": "200",
+    "merchantName": "享剧",
+    "merchantStatus": 1,
+    "paymentStatus": 1
+  },
+  "order": {
+    "http_status": 200,
+    "code": "200",
+    "orderNo": "TEST130abd93e25be8641ce021611d9",
+    "serialOrderNo": "P0928112956bvQRY4grIT",
+    "payStatus": "PROCESSING",
+    "payUrl": "https://tsapi-ruiying.tsqqai.com/api/test/cashier/P0928112956bvQRY4grIT.html",
+    "amount": 100
+  },
+  "query": {
+    "http_status": 200,
+    "code": "200",
+    "payStatus": "PROCESSING",
+    "amount": 100,
+    "consistent": true
+  },
+  "cashier": {
+    "http_status": 200,
+    "length": 6952,
+    "title": null,
+    "error": null
+  },
+  "finishedAt": "2026-09-28 11:30:35"
+}

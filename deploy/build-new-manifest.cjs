@@ -1,0 +1,1 @@
+const fs=require('fs');const s=fs.readFileSync('output/upload-results-20260906-new.csv','utf8');const urls=[...s.matchAll(/\\"url\\":\\"([^\\"]+)/g)].map(m=>m[1]);console.log('urls',urls.length);console.log(urls.slice(0,3));

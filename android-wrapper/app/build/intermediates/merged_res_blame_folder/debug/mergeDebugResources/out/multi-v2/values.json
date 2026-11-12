@@ -1,0 +1,43 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.shortmax.app-mergeDebugResources-2:/values/values.xml",
+            "map": [
+                {
+                    "source": "D:\\海外短剧app\\android-wrapper\\app\\src\\main\\res\\values\\colors.xml",
+                    "from": {
+                        "startLines": "0,0",
+                        "startColumns": "49,11",
+                        "startOffsets": "49,11",
+                        "endColumns": "87,49",
+                        "endOffsets": "87,49"
+                    },
+                    "to": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,98",
+                        "endColumns": "42,42",
+                        "endOffsets": "93,136"
+                    }
+                },
+                {
+                    "source": "D:\\海外短剧app\\android-wrapper\\app\\src\\main\\res\\values\\styles.xml",
+                    "from": {
+                        "startLines": "0",
+                        "startColumns": "11",
+                        "startOffsets": "11",
+                        "endColumns": "370",
+                        "endOffsets": "370"
+                    },
+                    "to": {
+                        "startLines": "4",
+                        "startColumns": "4",
+                        "startOffsets": "141",
+                        "endColumns": "363",
+                        "endOffsets": "500"
+                    }
+                }
+            ]
+        }
+    ]
+}

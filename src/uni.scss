@@ -1,0 +1,37 @@
+$gold: #e5b73b;
+$bg: #09090c;
+$card: #151518;
+
+:root, page {
+  --bg-primary: #09090c;
+  --bg-card: #151518;
+  --gold: #e5b73b;
+  --gold-light: #ffd763;
+  --gold-dark: #a87916;
+  --purple: #a456d7;
+  --silver: #c8c9cc;
+  --text-primary: #ffffff;
+  --text-secondary: #a7a7ad;
+  --text-tertiary: #696970;
+  --border-gold: rgba(229,183,59,.32);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+
+view, text, image, scroll-view, button, input, video { box-sizing: border-box; }
+button { margin: 0; padding: 0; border: 0; line-height: 1; }
+/* Mobile readability baseline: the original compact scale was difficult to read. */
+body, page { font-size: 28rpx; }
+button, input, textarea, select { font-size: 27rpx; }
+text, view { font-size: inherit; }
+button::after { border: none; }
+.page { min-height: 100vh; background: #09090c; color: #fff; padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+.safe-top { padding-top: calc(24rpx + env(safe-area-inset-top)); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.gold-text { color: #f2c34c; }
+.muted { color: #8c8c94; }
+.upload-line { position: relative; }
+.native-file { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; }
+
+@keyframes breathe { 0%, 100% { transform: scale(1); box-shadow: 0 0 20rpx rgba(255,190,30,.35); } 50% { transform: scale(1.06); box-shadow: 0 0 42rpx rgba(255,190,30,.62); } }

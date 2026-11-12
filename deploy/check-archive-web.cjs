@@ -1,0 +1,1 @@
+const {Client}=require('ssh2');const c=new Client();c.on('ready',()=>c.exec("ls -lh /tmp/h264-all.tar 2>/dev/null || true; df -h /",(e,s)=>{s.pipe(process.stdout);s.stderr.pipe(process.stderr);s.on('close',()=>c.end())})).connect({host:'206.187.222.44',username:'root',password:'29nJDUAcGSZv',readyTimeout:20000})

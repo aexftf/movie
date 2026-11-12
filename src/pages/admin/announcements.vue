@@ -1,0 +1,11 @@
+<template><AdminLayout active="announcements" title="公告管理"><view class="panel"><h1>首页公告管理</h1><p>每行一条公告，按填写顺序循环滚动，最多 20 条，每条最多 200 字。</p><label>显示首页小喇叭 <switch :checked="enabled" @change="enabled=$event.detail.value"/></label><textarea v-model="content" maxlength="4020" placeholder="请输入公告，每行一条"/><view class="preview">📢 {{lines.join('　 ·　 ') || '暂无公告'}}</view><text class="error">{{error}}</text><button :disabled="busy||!loaded" @click="save">{{busy?'保存中…':'保存公告'}}</button><p>保存后首页约 30 秒内更新，重新打开首页也会读取最新内容。关闭开关或清空内容可隐藏公告。</p></view></AdminLayout></template>
+<script setup lang="ts">
+import {ref,computed,onMounted} from 'vue'
+import AdminLayout from '../../components/AdminLayout.vue'
+import {adminHeaders} from '../../utils/access'
+const content=ref(''),enabled=ref(true),busy=ref(false),loaded=ref(false),error=ref('')
+const lines=computed(()=>content.value.split('\n').map(x=>x.trim()).filter(Boolean))
+onMounted(async()=>{try{const r=await fetch('/api/config',{cache:'no-store'});if(!r.ok)throw Error('读取公告失败');const d=await r.json();content.value=(d.announcements??['恭喜 ID65*** 充值荣耀会员']).join('\n');enabled.value=d.announcementsEnabled!==false;loaded.value=true}catch(e:any){error.value=e.message}})
+async function save(){if(busy.value)return;error.value='';if(lines.value.length>20||lines.value.some(x=>x.length>200)){error.value='最多20条，每条最多200字';return}busy.value=true;try{const r=await fetch('/api/admin/config',{method:'POST',headers:{'Content-Type':'application/json',...adminHeaders()},body:JSON.stringify({announcements:lines.value,announcementsEnabled:enabled.value})});const d=await r.json();if(!r.ok)throw Error(d.error||'保存失败');uni.showToast({title:'公告已发布',icon:'success'})}catch(e:any){error.value=e.message}finally{busy.value=false}}
+</script>
+<style scoped>.panel{max-width:850px;background:white;padding:28px;border-radius:14px;border:1px solid #e4e8ef}h1{font-size:25px}p{color:#8190a5;font-size:13px;line-height:1.8}label{display:flex;align-items:center;justify-content:space-between;margin:24px 0}textarea{box-sizing:border-box;width:100%;height:230px;padding:16px;border:1px solid #d8dfe9;border-radius:10px;font-size:15px}.preview{margin:20px 0;padding:16px;background:#fff7e2;color:#926919;border-radius:10px;overflow-wrap:anywhere}button{margin:20px 0 0;background:#dfb54d;color:#392a0b;font-size:15px}.error{color:#d34b4b}</style>

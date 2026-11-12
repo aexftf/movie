@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>zh_CN</string>
+    <key>CFBundleDisplayName</key>
+    <string>剧享</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.9</string>
+    <key>CFBundleVersion</key>
+    <string>109</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+
+    <!-- ============================================================
+         App Transport Security —— 已移除（2026-09-28）
+         ============================================================
+         站点自 2026-09-29 起为 https://dx70.axeb.cn
+         （Let's Encrypt RSA 证书，2026-12-28 到期，certbot 自动续期），
+         ATS 可全部走默认严格策略。
+
+         原 NSAllowsArbitraryLoads + NSExceptionDomains['38.rqez.cn']
+         已整段删除 —— 这是 App Store 上架的必要条件，
+         保留 ATS 例外会以 ITMS-90809 被拒。
+
+         ⚠️ 前提：服务器证书必须持续有效。若证书过期或 https 不可用，
+            App 内 WebView 会直接白屏（不再有明文兜底）。
+            运维需确保 certbot 续期正常（snap.certbot.renew.timer）。
+
+         ★★ 2026-09-29 重要副作用（务必知悉）：
+            ATS 移除后，**iOS 端无法访问 http:// 明文地址**。
+            因此 iOS 端**不能**照搬 Android 的「443 → 8443 → 裸 IP http」
+            三入口降级方案 —— 后两个入口都是明文 http，会被 ATS 直接拒绝。
+            iOS 侧改用 **同入口自动重试**（见 AppDelegate.swift retryOrShowError），
+            这正好对症「概率性连接失败」（重试几次就能进）的场景。
+
+            若将来要做真正的多入口降级，必须满足两个条件：
+              ① 每个入口都是 **https**；
+              ② 证书的 SAN 覆盖该入口的域名。
+            实践上最省事的做法是**再加一个域名**（如 app.axeb.cn），
+            两个域名都接入 CDN，App 里做双域名降级。
+         ============================================================ -->
+
+    <!-- 只声明用到的权限，避免审核被追问。
+         相册/相机：H5 的 <input type="file"> 上传头像会用到 -->
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>用于选择并上传头像</string>
+    <key>NSCameraUsageDescription</key>
+    <string>用于拍摄并上传头像</string>
+
+    <!-- 竖屏锁定。若要允许横屏，把 Landscape 两项加回来，
+         并删除 AppDelegate.swift 里的 supportedInterfaceOrientations 覆写。 -->
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+
+    <!-- 全屏（隐藏状态栏会让顶部安全区计算变化，故保留状态栏但用浅色样式） -->
+    <key>UIStatusBarStyle</key>
+    <string>UIStatusBarStyleLightContent</string>
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <true/>
+    <key>UIRequiresFullScreen</key>
+    <true/>
+    <key>UILaunchScreen</key>
+    <dict>
+        <key>UIColorName</key>
+        <string>LaunchBackground</string>
+    </dict>
+    <key>UIApplicationSupportsIndirectInputEvents</key>
+    <true/>
+
+    <!-- 允许通过 itms-services 自签分发安装（Ad Hoc / 企业签需要） -->
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>用于连接本地开发服务器调试</string>
+</dict>
+</plist>

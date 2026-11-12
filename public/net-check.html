@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>网络诊断 · 剧享 ShortMax</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;padding:20px;background:#0b0e18;color:#e8e8ee;
+       font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  h1{font-size:19px;color:#eabe43;margin:0 0 4px}
+  .sub{color:#8b8b96;font-size:12px;margin-bottom:18px}
+  .card{background:#15151b;border:1px solid #26262f;border-radius:14px;padding:16px;margin-bottom:14px}
+  .card h2{font-size:14px;margin:0 0 12px;color:#b9b9c4;font-weight:600}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+       padding:9px 0;border-bottom:1px solid #1e1e26;font-size:14px}
+  .row:last-child{border-bottom:0}
+  .k{color:#8b8b96;flex-shrink:0}
+  .v{text-align:right;word-break:break-all;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+  .ok{color:#62c98d}.bad{color:#f49087}.warn{color:#f0b46a}
+  button{width:100%;padding:14px;border:0;border-radius:11px;font-size:16px;font-weight:700;
+         background:linear-gradient(100deg,#d9a92c,#f1c94f);color:#1a1206;margin-top:6px}
+  button:disabled{opacity:.5}
+  .verdict{margin-top:14px;padding:14px;border-radius:11px;font-size:14px;line-height:1.65}
+  .v-good{background:#122a1c;border:1px solid #2b5c3d;color:#8fdfae}
+  .v-bad{background:#2c1512;border:1px solid #5c2b24;color:#f0a396}
+  .v-mid{background:#2a2210;border:1px solid #5c4a1c;color:#e8c877}
+  code{background:#22222b;padding:2px 6px;border-radius:4px;font-size:12.5px}
+</style>
+</head>
+<body>
+<h1>网络诊断</h1>
+<div class="sub">用于定位「App 打不开」是本机网络问题还是服务器问题</div>
+
+<div class="card">
+  <h2>① 当前环境</h2>
+  <div id="env"></div>
+</div>
+
+<div class="card">
+  <h2>② 服务器连通性（逐项实测）</h2>
+  <div id="conn"><div class="row"><span class="k">等待测试…</span></div></div>
+  <button id="run">开始测试</button>
+</div>
+
+<div class="card">
+  <h2>③ 结论</h2>
+  <div id="verdict" class="verdict v-mid">点击上方按钮开始诊断</div>
+</div>
+
+<script>
+(function () {
+  // 自适应：跟随当前页面协议与主机（http 打开测 http，https 打开测 https）。
+  // 写死 http 会导致在 https 页面上被浏览器「混合内容」策略拦截，测不出真实问题。
+  var TARGET = location.origin;
+
+  // ★ 2026-09-29 修复：原来这里硬编码了 `/assets/index-CvvbD79L.js`，
+  //   但每次 uni build 都会生成新的 hash 文件名 → 该测试项恒为 404，
+  //   诊断结论会被误判成「主程序加载失败」。
+  //   现在改为：先拉首页 HTML，正则提取其中真实引用的 /assets/*.js|css 再测。
+  // 稳定不随构建变化的资源（文件名固定）
+  var STABLE = [
+    { name: '首页 HTML', url: '/',                    min: 1500 },
+    { name: 'PWA 清单',  url: '/shortmax.webmanifest', min: 100 },
+    { name: '应用图标',  url: '/app-icon-192.png',     min: 1000 }
+  ];
+
+  function esc(s){ return String(s).replace(/[<>&]/g, function(c){
+    return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c]; }); }
+
+  // 从首页 HTML 里解析真实引用的资源文件名（避免 hash 变化导致误报）
+  function buildTests() {
+    return fetch(TARGET + '/?probe=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var tests = STABLE.slice();
+        var found = html.match(/\/assets\/[A-Za-z0-9_.-]+\.(?:js|css)/g) || [];
+        var uniq = [];
+        found.forEach(function (p) { if (uniq.indexOf(p) === -1) uniq.push(p); });
+        uniq.forEach(function (p) {
+          var isJs = /\.js$/.test(p);
+          tests.push({
+            name: isJs ? '主程序 JS' : '样式 CSS',
+            url: p,
+            min: isJs ? 50000 : 5000
+          });
+        });
+        return tests;
+      })
+      .catch(function () { return STABLE.slice(); });
+  }
+
+  // 环境信息
+  var env = [];
+  env.push(['页面来源', location.origin]);
+  env.push(['是否安全上下文', location.protocol === 'https:' ? '是' : '否 (http)']);
+  env.push(['在线状态', navigator.onLine ? '在线' : '离线']);
+  env.push(['User Agent', navigator.userAgent]);
+  if (navigator.connection) {
+    var c = navigator.connection;
+    env.push(['网络类型', c.effectiveType || '-']);
+    env.push(['下行估算', (c.downlink || '-') + ' Mbps']);
+    env.push(['RTT 估算', (c.rtt || '-') + ' ms']);
+  }
+  document.getElementById('env').innerHTML = env.map(function (e) {
+    return '<div class="row"><span class="k">' + e[0] + '</span><span class="v">' + e[1] + '</span></div>';
+  }).join('');
+
+  function testOne(t, cb) {
+    var t0 = Date.now();
+    var done = false;
+    var timer = setTimeout(function () {
+      if (done) return; done = true;
+      cb({ name: t.name, ok: false, ms: Date.now() - t0, err: '超时 20 秒' });
+    }, 20000);
+
+    fetch(TARGET + t.url + (t.url.indexOf('?') === -1 ? '?' : '&') + 'probe=' + Date.now(),
+          { cache: 'no-store' })
+      .then(function (r) {
+        return r.arrayBuffer().then(function (buf) {
+          if (done) return;
+          done = true; clearTimeout(timer);
+          var okSize = buf.byteLength >= t.min;
+          cb({
+            name: t.name, ok: r.ok && okSize, http: r.status,
+            bytes: buf.byteLength, ms: Date.now() - t0,
+            err: r.ok ? (okSize ? null : '内容不完整') : ('HTTP ' + r.status)
+          });
+        });
+      })
+      .catch(function (e) {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        cb({ name: t.name, ok: false, ms: Date.now() - t0, err: e.message || String(e) });
+      });
+  }
+
+  document.getElementById('run').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true; btn.textContent = '准备中…';
+    var box = document.getElementById('conn');
+    box.innerHTML = '<div class="row"><span class="k">正在解析首页资源…</span></div>';
+    var verdictEl = document.getElementById('verdict');
+    verdictEl.className = 'verdict v-mid';
+    verdictEl.textContent = '测试中…';
+
+    buildTests().then(function (TESTS) {
+    btn.textContent = '测试中…';
+    box.innerHTML = '';
+    var results = [], idx = 0;
+
+    function next() {
+      if (idx >= TESTS.length) { finish(results); return; }
+      var t = TESTS[idx++];
+      var div = document.createElement('div');
+      div.className = 'row';
+      div.innerHTML = '<span class="k">' + esc(t.name) + '</span><span class="v warn">测试中…</span>';
+      box.appendChild(div);
+      testOne(t, function (res) {
+        results.push(res);
+        var cls = res.ok ? 'ok' : 'bad';
+        var detail = res.ok
+          ? (res.bytes.toLocaleString() + ' B · ' + res.ms + 'ms')
+          : (esc(res.err || '失败') + ' · ' + res.ms + 'ms');
+        div.innerHTML = '<span class="k">' + esc(t.name) + '</span>' +
+                        '<span class="v ' + cls + '">' + detail + '</span>';
+        next();
+      });
+    }
+
+    function finish(rs) {
+      btn.disabled = false; btn.textContent = '重新测试';
+      var pass = rs.filter(function (r) { return r.ok; }).length;
+      var total = rs.length;
+      var box = document.getElementById('verdict');
+      var txt, cls;
+
+      if (pass === total) {
+        cls = 'v-good';
+        txt = '<b>本机网络正常（' + pass + '/' + total + '）</b><br>' +
+              '这台设备访问服务器没有任何问题。<br>' +
+              '如果 App 仍打不开，请确认是从<b>桌面图标</b>打开的，而不是在浏览器里输网址。';
+      } else if (pass === 0) {
+        cls = 'v-bad';
+        txt = '<b>完全无法连接（0/' + total + '）</b><br>' +
+              '当前网络到服务器不通。请依次尝试：<br>' +
+              '• 切换网络：Wi-Fi ↔ 移动数据，再测一次<br>' +
+              '• 关闭 VPN / 加速器 / iCloud 私密中转<br>' +
+              '• 若开了代理软件，先退出再测';
+      } else {
+        cls = 'v-mid';
+        txt = '<b>部分资源加载失败（' + pass + '/' + total + '）</b><br>' +
+              '链路不稳定，小文件能过、大文件被掐断。' +
+              '建议切换网络后重试。';
+      }
+      box.className = 'verdict ' + cls;
+      box.innerHTML = txt;
+    }
+
+    next();
+    });
+  });
+})();
+</script>
+</body>
+</html>

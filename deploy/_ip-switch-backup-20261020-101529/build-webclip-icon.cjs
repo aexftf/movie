@@ -1,0 +1,3 @@
+const fs=require('fs');
+const sharp=require('C:/Users/28708/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');
+(async()=>{const png=await sharp('public/app-icon.svg').resize(180,180).flatten({background:'#111522'}).png().toBuffer();fs.writeFileSync('public/app-icon-ios.png',png);let p=fs.readFileSync('public/shortmax.mobileconfig','utf8');p=p.replace(/<key>Icon<\/key>\s*<data>[\s\S]*?<\/data>\s*/g,'');p=p.replace('<key>Label</key>','<key>Icon</key><data>'+png.toString('base64')+'</data>\n<key>Label</key>');fs.writeFileSync('public/shortmax.mobileconfig',p);console.log('PNG_ICON_EMBEDDED',png.length)})().catch(e=>{console.error(e.message);process.exitCode=1});

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+      导出方式。三选一，按你的分发需求改：
+
+      ad-hoc      —— 推荐。装到「已注册 UDID」的设备（最多 100 台），证书有效期 1 年。
+                     需要：Apple Distribution 证书 + Ad Hoc 类型的 Provisioning Profile。
+      development —— 最简。只装到开发者账号里登记的开发设备，同样 1 年。
+                     需要：Apple Development 证书 + iOS App Development 类型的 Profile。
+      app-store   —— 上架 App Store / TestFlight 用。导出的是「上传包」，不能直接装手机。
+
+      本项目只有一台自用设备，但考虑以后可能给同事装 → 默认 ad-hoc。
+      若想改成 development，把下面 method 的值改掉，并同步换证书/Profile 类型即可。
+    -->
+    <key>method</key>
+    <string>ad-hoc</string>
+
+    <!-- CI 里用 sed 把 __TEAM_ID__ 替换成 GitHub Secret 里的真实值 -->
+    <key>teamID</key>
+    <string>__TEAM_ID__</string>
+
+    <key>signingStyle</key>
+    <string>manual</string>
+
+    <!-- 本项目是纯 Swift 壳，无 bitcode 需求 -->
+    <key>compileBitcode</key>
+    <false/>
+
+    <key>stripSwiftSymbols</key>
+    <true/>
+
+    <!-- 不上传符号到 Apple（省时间；要崩溃日志分析可改 true） -->
+    <key>uploadSymbols</key>
+    <false/>
+
+    <key>destination</key>
+    <string>export</string>
+</dict>
+</plist>

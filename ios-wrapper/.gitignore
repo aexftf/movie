@@ -1,0 +1,39 @@
+# ============================================================
+#  iOS 外壳仓库 .gitignore
+# ============================================================
+
+# ---- 签名材料：绝对、绝对不要提交 ----
+*.p12
+*.pfx
+*.cer
+*.certSigningRequest
+*.key
+*.mobileprovision
+*.b64
+*.pem
+certs/
+secrets/
+
+# ---- macOS ----
+.DS_Store
+._*
+
+# ---- Xcode ----
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ---- 备份目录（本地历史，不进仓库）----
+_backup-before-https/
+
+# ---- 编辑器 ----
+.vscode/
+.idea/
+*.swp

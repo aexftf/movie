@@ -1,0 +1,7 @@
+#Wed Sep 23 22:43:03 CST 2026
+base.1=D\:\\海外短剧app\\android-wrapper\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\1\\classes.dex
+path.1=1/classes.dex
+base.0=D\:\\海外短剧app\\android-wrapper\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+renamed.1=classes2.dex
+renamed.0=classes.dex
+path.0=0/classes.dex

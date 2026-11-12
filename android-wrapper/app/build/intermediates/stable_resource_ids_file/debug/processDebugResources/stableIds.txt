@@ -1,0 +1,6 @@
+com.shortmax.app:style/AppTheme = 0x7f040000
+com.shortmax.app:mipmap/ic_launcher = 0x7f030000
+com.shortmax.app:xml/network_security_config = 0x7f050000
+com.shortmax.app:drawable/ic_launcher_foreground = 0x7f020000
+com.shortmax.app:color/app_gold = 0x7f010001
+com.shortmax.app:color/app_dark = 0x7f010000

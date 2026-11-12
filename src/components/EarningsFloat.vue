@@ -1,0 +1,3 @@
+<template><view class="earn-float"><text class="coin">¥</text><text>已收益</text><strong>+{{ amount.toFixed(1) }}元</strong></view></template>
+<script setup lang="ts">defineProps<{amount:number}>()</script>
+<style scoped lang="scss">.earn-float{position:fixed;z-index:20;right:25rpx;top:calc(150rpx + env(safe-area-inset-top));width:118rpx;height:118rpx;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ffe87d,#d99508 63%,#6f4300);border:3rpx solid #ffe56b;color:#3b2600;font-size:19rpx;font-weight:700;animation:breathe 2s infinite}.earn-float strong{font-size:23rpx}.coin{font-size:19rpx}</style>

@@ -1,0 +1,6 @@
+const fs=require('fs'),path=require('path');
+const csv=fs.readFileSync('output/upload-results-20260906-new.csv','utf8').replace(/\\n/g,'\n');
+const groups=new Map();for(const line of csv.split(/\r?\n/)){const fm=line.match(/^"(.+?\.mp4)",000,/);const um=line.match(/(\/uploads\/videos\/[^\\"\s]+)/);if(!fm||!um)continue;const file=fm[1].replace(/\\/g,'/'),parts=file.split('/'),series=parts[parts.length-2],ep=Number((path.basename(file).match(/第(\d+)集/)||[])[1]);if(!ep)continue;(groups.get(series)||groups.set(series,[]).get(series)).push({id:ep,title:`第${ep}集`,duration:'00:30',url:um[1]})}
+const cats={'沉睡十万年，我的宗门只剩三个弟子':'玄幻','幡来！第一季':'古装','被贬北凉的弃子，三年后十万铁骑兵临城下':'战神','极寒重生之我中了一千亿':'重生','镇北王！你欠我三年压岁包':'都市','镇北少帅':'战神'};
+const block=[...groups].map(([title,episodes])=>({id:'uploaded-'+title.replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g,''),title,category:cats[title]||'都市',cover:'/static/images/drama-1.jpg',episodes:episodes.sort((a,b)=>a.id-b.id)}));
+const p='src/utils/uploadedManifest.ts';let s=fs.readFileSync(p,'utf8');const at=s.lastIndexOf('\n]');if(at<0)throw Error('marker');s=s.slice(0,at)+(s.trimEnd().endsWith('[')?'':',')+'\n'+JSON.stringify(block,null,2).replace(/^/gm,'  ')+s.slice(at);fs.writeFileSync(p,s);console.log(block.map(x=>`${x.title}:${x.episodes.length}`).join(','));

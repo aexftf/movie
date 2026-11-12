@@ -1,0 +1,79 @@
+{
+  "timestamp": "2026-09-28 11:27:01",
+  "gateway": "https://tsapi-ruiying.tsqqai.com",
+  "mchKey": "130",
+  "dns": {
+    "tsapi-ruiying.tsqqai.com": [
+      "104.26.14.133",
+      "104.26.15.133",
+      "172.67.69.24"
+    ],
+    "tsmch-ruiying.tsqqai.com": [
+      "104.26.14.133",
+      "104.26.15.133",
+      "172.67.69.24"
+    ]
+  },
+  "tls": {
+    "tls_version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "cert_subject": {
+      "commonName": "tsqqai.com"
+    },
+    "cert_notAfter": "Nov 24 11:14:08 2026 GMT"
+  },
+  "business": {
+    "http_status": 200,
+    "code": "102",
+    "msg": "随机字符串不能为空,签名不能为空,商户key不能为空,请求时间戳不能为空",
+    "blocked": null,
+    "business_layer_reached": true
+  },
+  "user_agent_matrix": {
+    "无 User-Agent（旧代码行为）": {
+      "http_status": 403,
+      "business_code": "None",
+      "cloudflare_1010": true,
+      "user_agent": null,
+      "exception": null
+    },
+    "curl/8.4.0": {
+      "http_status": 200,
+      "business_code": "102",
+      "cloudflare_1010": false,
+      "user_agent": "curl/8.4.0",
+      "exception": null
+    },
+    "Mozilla 浏览器 UA": {
+      "http_status": 200,
+      "business_code": "102",
+      "cloudflare_1010": false,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120",
+      "exception": null
+    },
+    "Python-urllib/3.13（urllib 默认值）": {
+      "http_status": 403,
+      "business_code": "None",
+      "cloudflare_1010": true,
+      "user_agent": "Python-urllib/3.13",
+      "exception": null
+    },
+    "ShortMax/1.0（修复后使用）": {
+      "http_status": 200,
+      "business_code": "102",
+      "cloudflare_1010": false,
+      "user_agent": "ShortMax/1.0",
+      "exception": null
+    }
+  },
+  "signature": {
+    "computed": "14299aaa6bcb2a4e8bcbbf3f764782c9",
+    "doc_claims": "acb4a97c3eedc80c0a1522c6a6522667",
+    "matches_doc": false,
+    "matches_known_correct": true,
+    "verdict": "实现正确，文档示例行有误"
+  },
+  "signed": {
+    "skipped": "no secret supplied"
+  }
+}

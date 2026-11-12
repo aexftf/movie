@@ -1,0 +1,45 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.shortmax.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.shortmax.app'
+        minSdk 23
+        targetSdk 35
+        versionCode 106
+        versionName '1.0.6'
+    }
+
+    // Release 签名。密钥库路径/口令通过 gradle.properties 或 -P 传入，
+    // 避免把口令硬编码进版本库。
+    // 注意：file() 在 app/build.gradle 里是相对「模块目录」解析的，
+    // 故用 rootProject.file() 指向工程根，keystore 放在 android-wrapper/keystore/。
+    signingConfigs {
+        release {
+            def storePath = project.findProperty('SHORTMAX_STORE_FILE') ?: 'keystore/shortmax-release.jks'
+            storeFile rootProject.file(storePath)
+            storePassword (project.findProperty('SHORTMAX_STORE_PASSWORD') ?: 'shortmax2026')
+            keyAlias     (project.findProperty('SHORTMAX_KEY_ALIAS')      ?: 'shortmax')
+            keyPassword  (project.findProperty('SHORTMAX_KEY_PASSWORD')   ?: 'shortmax2026')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            // debug 沿用默认 debug 签名
+        }
+    }
+
+    // 无 Kotlin/Java 源码之外的额外配置
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

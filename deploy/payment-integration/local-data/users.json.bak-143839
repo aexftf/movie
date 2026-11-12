@@ -1,0 +1,112 @@
+{
+  "users": [
+    {
+      "id": "U1790570111607",
+      "username": "tester",
+      "phone": "13800000000",
+      "nickname": "测试用户",
+      "passwordSalt": "0ec6526cf76712371b839bc1313d67a4",
+      "passwordHash": "514c0f45c6bc016098822ea068ea3d7809ed5d84099bf767676d7b2ec24bd069",
+      "createdAt": "2026-09-28 12:35:11",
+      "enabled": true,
+      "memberLevel": "gold",
+      "memberExpire": "2027-09-28",
+      "balance": 0,
+      "totalEarnings": 0,
+      "todayEarnings": 0,
+      "earningsDay": "2026-09-28",
+      "inviterId": "",
+      "inviteCode": "SMTEST01",
+      "rechargeRecords": [
+        {
+          "id": "SMc50b285bb62fc0b1f334827dca8b2fcd",
+          "level": "gold",
+          "amount": 3000.0,
+          "method": "bank",
+          "status": "success",
+          "createdAt": "2026-09-28 12:36:08"
+        }
+      ]
+    },
+    {
+      "id": "U1790573860372",
+      "username": "vipuser",
+      "phone": "13900000001",
+      "nickname": "vipuser",
+      "passwordSalt": "f201a7c18b3fcca240c86d083dc61fae",
+      "passwordHash": "966c8a4e3128fcdc0815989528f7386e1cf5c730c37d0888338426919e91b751",
+      "createdAt": "2026-09-28 13:37:40",
+      "enabled": true,
+      "memberLevel": "none",
+      "memberExpire": "",
+      "balance": 0,
+      "totalEarnings": 0,
+      "todayEarnings": 0,
+      "earningsDay": "2026-09-28",
+      "inviterId": "",
+      "inviteCode": "SM4FEB43"
+    }
+  ],
+  "tokens": {
+    "QV64Wp2kfydLfIECk5azUqZAO8trABXEBTtEvWyv1ug": "U1790570111607",
+    "a6Bia1YA_N70CcW2l0QUbBlXmLY5Wtal63zJnN_lZ1Q": "U1790570111607",
+    "CANk0KQNtS1WjpPHzi0YDpqK7Z9qEyOLxCK68GDG5-I": "U1790570111607",
+    "7MdaWjafBvNXlJoV1q5CoVmJN-PlUi5vWz5LJ4YRero": "U1790573860372",
+    "v6di_XPm2UxXlVrkfLtgetR4XaD_OnJLbx1exQI2zhk": "U1790570111607",
+    "vLpFfGXgmkQ1E3ymA1cxjzv1msvYMqVUnoB1J6a6hBs": "U1790573860372",
+    "eidSZ8NnlJnzooFfLZzSdbzjDis_3UqRhfP7sw9wMdA": "U1790573860372",
+    "3Fp7cip8Qs_YKpZBJTmN6NYqS819JJhBmFoW-o7-PLs": "U1790573860372",
+    "uqrDxQ-zNVsziBXSxRsOvBLcl3v3v9xSAZY2On09Ifk": "U1790570111607",
+    "Abo9VbKbjJA6DqQbwB6SspJuQuHUbGesVa0zxtPwWDQ": "U1790573860372",
+    "MVfmJudB0wKWaJYZWt_r-gBcSobfo8kph2TTO2gY8-4": "U1790573860372",
+    "drfBIZBsX1QcbOgkAiVXj5zRvTzNzj97dMv692yCCI8": "U1790573860372",
+    "nyRYjrQvZAnE1L4Cpwogj4_KSutFYD5tKPVZREuwCeU": "U1790573860372",
+    "fv5iio8ILqcz3aAKYBOV16UBv8apdkLakzP2PW8r8A0": "U1790573860372",
+    "XXWgRVh-UlRQIvZZv-JfXTmn1B3fyPgB9cx-Jr1-72s": "U1790573860372"
+  },
+  "paymentOrders": {
+    "SMc50b285bb62fc0b1f334827dca8b2fcd": {
+      "id": "SMc50b285bb62fc0b1f334827dca8b2fcd",
+      "userId": "U1790570111607",
+      "level": "gold",
+      "amount": 300000,
+      "method": "bank",
+      "product": "9999",
+      "mchKey": "130",
+      "status": "SUCCESS",
+      "createdAt": 1790570112.5666828,
+      "serialOrderNo": "P092812351326wj7Jkjy3",
+      "payUrl": "https://r888.rain82.cn/Page/Prepare?token=b33dda2f43f2ba280ee460fdea0ccbe5",
+      "lastQuery": 1790570114.1242592,
+      "paidAt": 1790570168.252429
+    },
+    "SM50756c8839814a46a06046f05db20e86": {
+      "id": "SM50756c8839814a46a06046f05db20e86",
+      "userId": "U1790573860372",
+      "level": "diamond",
+      "amount": 600000,
+      "method": "bank",
+      "product": "9999",
+      "mchKey": "130",
+      "status": "PROCESSING",
+      "createdAt": 1790573860.418681,
+      "serialOrderNo": "P0928133741ac8m3cchSp",
+      "payUrl": "https://iz8nx.onepaycheckout.top/pay/l/MDmvSXh58VaOH3OzPYsLaQ?t=1790603161957&s=9tC6C7Xn16FpHBLsetUpr4iPfERjuSiGR5qFCA9-WEw",
+      "lastQuery": 1790573862.493739
+    },
+    "SMe2821d4f3cd9aa92581210b1a0b0b211": {
+      "id": "SMe2821d4f3cd9aa92581210b1a0b0b211",
+      "userId": "U1790573860372",
+      "level": "diamond",
+      "amount": 600000,
+      "method": "bank",
+      "product": "9999",
+      "mchKey": "130",
+      "status": "PROCESSING",
+      "createdAt": 1790577043.1651828,
+      "serialOrderNo": "P0928143045p0qkFrQKvq",
+      "payUrl": "https://yh0pn.onepaycheckout.top/pay/l/nElAHxvT3hwFo_O-3k8ANg?t=1790606246165&s=WABPn_ujuCuJfTt1XE6iMsCYI-MkNJfXvTqTKk3t37I",
+      "lastQuery": 1790577308.7588854
+    }
+  }
+}

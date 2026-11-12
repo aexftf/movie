@@ -1,0 +1,35 @@
+# ---------- 依赖与构建产物（体积过大，可重建）----------
+node_modules/
+dist/
+
+# ---------- 浏览器配置：317MB，含腾讯云控制台登录会话 ----------
+deploy/_chrome-profile/
+
+# ---------- 第三方二进制工具：26MB，可重新下载 ----------
+deploy/payment-integration/tunnel/
+
+# ---------- Python 缓存 ----------
+__pycache__/
+*.pyc
+*.pyo
+
+# ---------- 敏感：Android 签名密钥（泄露 = 他人可签发你的安装包）----------
+android-wrapper/keystore/
+*.jks
+*.keystore
+*.p12
+*.p8
+*.mobileprovision
+
+# ---------- 敏感：支付商户密钥（含 .bak 备份，扩展名不同但内容相同）----------
+deploy/payment-config*
+deploy/payment-integration/payment-config*
+
+# ---------- 敏感：环境变量 ----------
+.env
+.env.*
+
+# ---------- 系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini

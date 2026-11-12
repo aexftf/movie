@@ -1,0 +1,13 @@
+[Unit]
+Description=Verify and expand existing ShortMax data filesystem
+RequiresMountsFor=/data
+After=data.mount
+Before=shortmax-upload.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /var/lib/shortmax/storage_prepare.py
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

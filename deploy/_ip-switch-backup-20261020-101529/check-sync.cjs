@@ -1,0 +1,1 @@
+const {Client}=require('ssh2');const c=new Client();c.on('ready',()=>c.exec("find /var/www/shortmax/uploads/videos -type f -name '*.mp4' | wc -l; du -sh /var/www/shortmax/uploads/videos",(e,s)=>{s.pipe(process.stdout);s.stderr.pipe(process.stderr);s.on('close',()=>c.end())})).connect({host:'38.76.188.30',username:'root',password:'29nJDUAcGSZv',readyTimeout:20000})

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>◆</text></svg>" />
+    <title>剧享 ShortMax</title>
+
+    <!--
+      iOS「添加到主屏幕」所需标签。必须放在首页模板里，而不是 download.html——
+      用户加到桌面的是首页 `/`，浏览器读取的是首页自己的 <head>。
+      （2026-09-28 实测：这些标签原来只写在 download.html 上，
+        导致从桌面图标打开时仍是带地址栏的普通 Safari 窗口，而非全屏 App。）
+
+      apple-mobile-web-app-capable: 全屏运行（隐藏 Safari 地址栏与工具栏）。
+        没有它，PWA 只是个普通书签，这是「苹果端体验差」的根因。
+      apple-mobile-web-app-status-bar-style: 状态栏样式，与 App 深色主题一致。
+      apple-mobile-web-app-title: 桌面图标下方显示的名称（Safari 不读 manifest 的短名）。
+      apple-touch-icon: iOS 忽略 manifest 里的 SVG 图标，必须显式给 PNG。
+    -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="剧享" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="apple-touch-icon" href="/app-icon-ios.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/app-icon-ios.png" />
+    <link rel="manifest" href="/shortmax.webmanifest" />
+  </head>
+  <body><div id="app"></div>
+    <!--
+      ★ 2026-09-29：H5 端多入口自动降级（与 Android MainActivity 同样的逻辑，
+        覆盖 iOS Safari / iOS PWA / 桌面浏览器 / 安卓浏览器）。
+        必须在 <script type="module" src="/src/main.ts"> 之前 —— 否则 main.ts
+        加载卡住时这段不会执行，就救不回来了。
+
+      行为：
+        1) 识别当前 host，决定可用入口列表（CDN 443 / CDN 80 / 裸 IP 80）。
+        2) 把当前入口标记为"已尝试"，通过 URL query 传到下一入口
+           （sessionStorage / localStorage / cookie 都按 origin 隔离，
+           跨端口会丢 —— 跨域会丢 —— 所以只能用 URL 参数跨 origin）。
+        3) 15 秒内 main.ts 没把 Vue 挂载完成（未设 window.__SM_BOOTED__），
+           视为当前入口"死"了 → location.replace 到下一未尝试入口。
+        4) 用户在 15 秒内有任意点击/触摸 → 视为页面活着，取消自动跳转
+           （避免误判加载慢的情况）。
+        5) 三个入口全失败 → 显示提示页 + "重新尝试"按钮（清掉 query 重来）。
+    -->
+    <script>
+      (function () {
+        var HOSTS = ['dx70.axeb.cn', '206.187.222.44'];
+        if (HOSTS.indexOf(location.hostname) === -1) return;
+        // ★ 2026-09-29 16:40 调整：域名已接入腾讯云 EdgeOne CDN（CNAME → *.eo.dnse2.com，
+        //   边缘节点为境内联通 IP）。TLS 握手在境内完成 → 不再被跨境 SNI 干扰，
+        //   这是「安卓突然可以了」的真正原因。
+        //   因此入口顺序改为「CDN 优先」：
+        //     ① CDN 443 —— 最稳（境内握手）
+        //     ② CDN 80  —— 443 被掐时的明文兜底（仍走 CDN，同一条路）
+        //     ③ 裸 IP   —— CDN 整体故障时的最后兜底（直连香港源站，不依赖 DNS/CDN）
+        //   ⚠️ 原来的 `https://dx70.axeb.cn:8443/` 已移除：CDN 只代理 80/443，
+        //      8443 走域名必然连不上（实测 0.1s 立刻失败），留着只会白白浪费一次 15 秒超时。
+        var ENTRIES = [
+          'https://dx70.axeb.cn/',
+          'http://dx70.axeb.cn/',
+          'http://206.187.222.44/'
+        ];
+        var TRIED_Q = 'sm_tried';
+        var BOOT_TIMEOUT_MS = 15000;
+
+        // 当前入口 index
+        var cur = location.origin + '/';
+        var idx = -1;
+        for (var i = 0; i < ENTRIES.length; i++) {
+          if (ENTRIES[i] === cur) { idx = i; break; }
+        }
+        if (idx === -1) idx = -1;
+
+        // 从 URL 读已尝试列表（跨入口传递）
+        var tried = [];
+        try {
+          var sp = new URLSearchParams(location.search);
+          var raw = sp.get(TRIED_Q);
+          if (raw) tried = raw.split(',').map(function (s) { return parseInt(s, 10); })
+            .filter(function (n) { return n >= 0 && n < ENTRIES.length; });
+        } catch (e) {}
+        if (idx >= 0 && tried.indexOf(idx) === -1) tried.push(idx);
+
+        // 用户交互即视为页面活着
+        var alive = false;
+        var markAlive = function () { alive = true; };
+        ['click', 'touchstart', 'keydown', 'scroll'].forEach(function (ev) {
+          document.addEventListener(ev, markAlive, { passive: true, once: false });
+        });
+
+        // main.ts 挂载成功会设这个标记；load 事件兜底
+        var booted = function () {
+          return alive || window.__SM_BOOTED__ === true || window.__SM_BOOTED__ === 2;
+        };
+        window.addEventListener('load', function () { alive = true; });
+
+        // 跳到下一未尝试入口
+        function advance() {
+          for (var j = 0; j < ENTRIES.length; j++) {
+            if (tried.indexOf(j) === -1) {
+              tried.push(j);
+              var next = ENTRIES[j] + '?' + TRIED_Q + '=' + tried.join(',');
+              // 保留 hash（uni-app 路由）
+              if (location.hash) next += location.hash;
+              try { location.replace(next); } catch (e) { location.href = next; }
+              return true;
+            }
+          }
+          return false;
+        }
+
+        // 全失败提示
+        function showAllFailed() {
+          var el = document.createElement('div');
+          el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#0b0e18;color:#e8e8ee;'
+            + 'display:flex;flex-direction:column;align-items:center;justify-content:center;'
+            + 'font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;padding:24px';
+          el.innerHTML = '<div style="font-size:18px;margin-bottom:12px;font-weight:500">暂时无法连接服务器</div>'
+            + '<div style="color:#8b8b96;font-size:13.5px;max-width:320px">已尝试全部入口（CDN 443 / CDN 80 / 直连 IP）<br>'
+            + '建议：切换 Wi-Fi ↔ 移动数据，或关闭 VPN / iCloud 私密中转后刷新</div>'
+            + '<div style="margin-top:24px"><button id="sm-retry" style="padding:12px 28px;border:0;border-radius:10px;'
+            + 'background:linear-gradient(100deg,#d9a92c,#f1c94f);color:#1a1206;font-size:15px;font-weight:700">重新尝试</button></div>';
+          (document.body || document.documentElement).appendChild(el);
+          document.getElementById('sm-retry').onclick = function () {
+            try { history.replaceState(null, '', ENTRIES[0]); } catch (e) {}
+            location.replace(ENTRIES[0]);
+          };
+        }
+
+        setTimeout(function () {
+          if (booted()) return;
+          if (!advance()) showAllFailed();
+        }, BOOT_TIMEOUT_MS);
+      })();
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

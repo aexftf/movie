@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_dark">#09090C</color>
+    <color name="app_gold">#D9A832</color>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar"><item name="android:fontFamily">sans</item><item name="android:colorAccent">@color/app_gold</item><item name="android:navigationBarColor">@color/app_dark</item><item name="android:statusBarColor">@color/app_dark</item><item name="android:windowLightStatusBar">false</item></style>
+</resources>

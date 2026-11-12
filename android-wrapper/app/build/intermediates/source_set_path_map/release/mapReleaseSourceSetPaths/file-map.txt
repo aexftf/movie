@@ -1,0 +1,7 @@
+com.shortmax.app-pngs-0 X:\app\build\generated\res\pngs\release
+com.shortmax.app-resValues-1 X:\app\build\generated\res\resValues\release
+com.shortmax.app-packageReleaseResources-2 X:\app\build\intermediates\incremental\release\packageReleaseResources\merged.dir
+com.shortmax.app-packageReleaseResources-3 X:\app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir
+com.shortmax.app-release-4 X:\app\build\intermediates\merged_res\release\mergeReleaseResources
+com.shortmax.app-main-5 X:\app\src\main\res
+com.shortmax.app-release-6 X:\app\src\release\res

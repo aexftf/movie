@@ -1,0 +1,11 @@
+[Unit]
+Description=ShortMax upload API
+After=network.target
+[Service]
+WorkingDirectory=/var/lib/shortmax
+ExecStart=/usr/bin/python3 /var/lib/shortmax/upload-server.py
+RestartSec=2
+Restart=always
+User=www-data
+[Install]
+WantedBy=multi-user.target
